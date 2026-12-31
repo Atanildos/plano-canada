@@ -83,12 +83,14 @@
   <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 lg:left-0 bg-[#0d131f] border-r border-slate-800/80 z-30">
     <div class="p-6 border-b border-slate-800/80">
       <div class="flex items-center gap-3">
-        <img src="./icon-512.png" alt="Logo Plano Canadá" class="w-10 h-10 rounded-xl object-cover shadow-lg shadow-amber-500/20 border border-amber-500/30 flex-shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-amber-500/20 border border-amber-500/30 flex-shrink-0 bg-[#1a2234]">
+          <img src="./icon-512.png" alt="Logo Plano Canadá" class="w-full h-full object-cover scale-125" onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';" />
+        </div>
         <div class="hidden w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 items-center justify-center shadow-lg shadow-amber-500/20 flex-shrink-0">
           <i data-lucide="compass" class="w-5 h-5 text-white"></i>
         </div>
         <div>
-          <h1 class="font-bold text-white text-base leading-tight">Plano Canadá</h1>
+          <h1 class="font-bold text-white text-base leading-tight" data-i18n="app_short_title">Plano Canadá</h1>
           <p class="text-xs text-amber-400 font-medium">2026–2036 • Alberta</p>
         </div>
       </div>
@@ -116,7 +118,7 @@
     <div class="p-4 border-t border-slate-800/80 space-y-3">
       <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
         <div class="flex items-center justify-between text-xs mb-1.5">
-          <span class="text-slate-400">Meta Principal</span>
+          <span class="text-slate-400" data-i18n="main_goal">Meta Principal</span>
           <span class="text-amber-400 font-semibold">Cochrane, AB</span>
         </div>
         <div class="flex items-center gap-2 text-[11px] text-slate-500">
@@ -128,7 +130,7 @@
       <button onclick="openAuthModal()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition text-xs font-medium text-slate-200">
         <span class="flex items-center gap-2 truncate">
           <i data-lucide="user-circle" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
-          <span id="sidebar-auth-text" class="truncate">Login com Gmail</span>
+          <span id="sidebar-auth-text" class="truncate" data-i18n="login_gmail">Login com Gmail</span>
         </span>
         <span id="sidebar-auth-dot" class="w-2 h-2 rounded-full bg-slate-500 flex-shrink-0"></span>
       </button>
@@ -143,13 +145,15 @@
       <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
         <div class="min-w-0">
           <div class="flex items-center gap-2.5">
-            <img src="./icon-512.png" alt="Logo Plano Canadá" class="lg:hidden w-8 h-8 rounded-lg object-cover border border-amber-500/30 flex-shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="lg:hidden w-8 h-8 rounded-lg overflow-hidden border border-amber-500/30 flex-shrink-0 bg-[#1a2234]">
+              <img src="./icon-512.png" alt="Logo Plano Canadá" class="w-full h-full object-cover scale-125" onerror="this.parentElement.style.display='none'; this.parentElement.nextElementSibling.style.display='flex';" />
+            </div>
             <div class="hidden lg:hidden w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 items-center justify-center flex-shrink-0">
               <i data-lucide="compass" class="w-4 h-4 text-white"></i>
             </div>
-            <h1 class="text-lg sm:text-2xl font-bold text-white tracking-tight truncate">Plano Canadá 2026–2036</h1>
+            <h1 class="text-lg sm:text-2xl font-bold text-white tracking-tight truncate" data-i18n="app_title">Plano Canadá 2026–2036</h1>
           </div>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5 truncate">Carreira em Engenharia de Software &amp; Imigração Familiar (Alberta / Cochrane)</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5 truncate" data-i18n="app_subtitle">Carreira em Engenharia de Software &amp; Imigração Familiar (Alberta / Cochrane)</p>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
@@ -166,8 +170,8 @@
               <path fill="#FBBC05" d="M5.17 14.04c-.24-.71-.38-1.47-.38-2.27s.14-1.56.38-2.27L1.4 6.57C.51 8.34 0 10.12 0 11.77s.51 3.43 1.4 5.2l3.77-2.93z"/>
               <path fill="#34A853" d="M12 23.5c3.24 0 5.95-1.07 7.94-2.91l-3.73-2.9c-1.07.72-2.44 1.15-4.21 1.15-3.22 0-5.94-2.17-6.83-5.11L1.4 16.66C3.36 20.53 7.36 23.5 12 23.5z"/>
             </svg>
-            <span class="hidden sm:inline" id="header-auth-label">Login com Gmail</span>
-            <span class="sm:hidden" id="header-auth-label-sm">Conta</span>
+            <span class="hidden sm:inline" id="header-auth-label" data-i18n="login_gmail">Login com Gmail</span>
+            <span class="sm:hidden" id="header-auth-label-sm" data-i18n="account">Conta</span>
           </button>
         </div>
       </div>
@@ -185,10 +189,10 @@
               <div>
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/25 mb-2">
                   <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                  Progresso Geral do Projeto
+                  <span data-i18n="overall_badge">Progresso Geral do Projeto</span>
                 </span>
-                <h2 class="text-xl sm:text-2xl font-bold text-white">Rumo a Alberta, Canadá</h2>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                <h2 class="text-xl sm:text-2xl font-bold text-white" data-i18n="hero_title">Rumo a Alberta, Canadá</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="hero_desc">
                   De Professor de Inglês &amp; Estudante a Software Engineer em Cochrane.
                 </p>
               </div>
@@ -201,8 +205,8 @@
               <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-300 rounded-full progress-bar-fill" style="width: 0%"></div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-[11px] text-slate-400">
-              <span>2026 (28 anos) • Início</span>
-              <span>Meta: 2036 (38 anos) • Residência Permanente</span>
+              <span data-i18n="timeline_start">2026 (28 anos) • Início</span>
+              <span data-i18n="timeline_end">Meta: 2036 (38 anos) • Residência Permanente</span>
             </div>
           </div>
 
@@ -211,9 +215,9 @@
               <div class="flex items-center justify-between mb-3">
                 <span class="flex items-center gap-1.5 text-xs font-semibold text-amber-400 uppercase tracking-wider">
                   <i data-lucide="flame" class="w-4 h-4"></i>
-                  Motivação do Dia
+                  <span data-i18n="daily_motivation">Motivação do Dia</span>
                 </span>
-                <button onclick="nextQuote()" title="Próxima frase" class="p-2 rounded-lg bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 text-slate-400 transition">
+                <button onclick="nextQuote()" title="Next quote / Próxima frase" class="p-2 rounded-lg bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 text-slate-400 transition">
                   <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                 </button>
               </div>
@@ -223,7 +227,7 @@
             </div>
             <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
               <span id="quote-author" class="text-xs text-slate-400 font-medium">— Plano Cochrane</span>
-              <span class="text-[11px] text-amber-500/80 font-semibold">1% melhor todo dia</span>
+              <span class="text-[11px] text-amber-500/80 font-semibold" data-i18n="daily_better">1% melhor todo dia</span>
             </div>
           </div>
         </div>
@@ -231,25 +235,25 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="glass-card rounded-2xl p-4 sm:p-5 hover:border-amber-500/30 transition cursor-pointer" onclick="switchTab('checklist')">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs text-slate-400 font-medium">Progresso Geral</span>
+              <span class="text-xs text-slate-400 font-medium" data-i18n="kpi_overall_label">Progresso Geral</span>
               <div class="p-2 rounded-lg bg-amber-500/10 text-amber-400"><i data-lucide="trending-up" class="w-4 h-4"></i></div>
             </div>
             <div class="text-2xl sm:text-3xl font-bold text-white" id="kpi-overall">0%</div>
-            <p class="text-[11px] text-slate-400 mt-1">Checklist 2026–2036</p>
+            <p class="text-[11px] text-slate-400 mt-1" data-i18n="kpi_overall_sub">Checklist 2026–2036</p>
           </div>
 
           <div class="glass-card rounded-2xl p-4 sm:p-5 hover:border-amber-500/30 transition cursor-pointer" onclick="switchTab('checklist')">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs text-slate-400 font-medium">Fases Concluídas</span>
+              <span class="text-xs text-slate-400 font-medium" data-i18n="kpi_phases_label">Fases Concluídas</span>
               <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400"><i data-lucide="check-circle-2" class="w-4 h-4"></i></div>
             </div>
             <div class="text-2xl sm:text-3xl font-bold text-white" id="kpi-phases">0/6</div>
-            <p class="text-[11px] text-slate-400 mt-1">Etapas em 100%</p>
+            <p class="text-[11px] text-slate-400 mt-1" data-i18n="kpi_phases_sub">Etapas em 100%</p>
           </div>
 
           <div class="glass-card rounded-2xl p-4 sm:p-5 hover:border-amber-500/30 transition cursor-pointer" onclick="switchTab('fundo')">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs text-slate-400 font-medium">Fundo Canadá</span>
+              <span class="text-xs text-slate-400 font-medium" data-i18n="nav_fund">Fundo Canadá</span>
               <div class="p-2 rounded-lg bg-orange-500/10 text-orange-400"><i data-lucide="piggy-bank" class="w-4 h-4"></i></div>
             </div>
             <div class="text-xl sm:text-2xl font-bold text-white truncate" id="kpi-fund">C$ 0</div>
@@ -258,7 +262,7 @@
 
           <div class="glass-card rounded-2xl p-4 sm:p-5 hover:border-amber-500/30 transition cursor-pointer" onclick="switchTab('idiomas')">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs text-slate-400 font-medium">Idiomas (Média)</span>
+              <span class="text-xs text-slate-400 font-medium" data-i18n="kpi_lang_label">Idiomas (Média)</span>
               <div class="p-2 rounded-lg bg-blue-500/10 text-blue-400"><i data-lucide="globe" class="w-4 h-4"></i></div>
             </div>
             <div class="text-xl sm:text-2xl font-bold text-white" id="kpi-languages">EN/FR</div>
@@ -284,12 +288,12 @@
       <section id="tab-checklist" class="hidden space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white">Checklist de Fases</h2>
-            <p class="text-xs sm:text-sm text-slate-400">Quando uma fase atingir 100%, ela recebe o selo <span class="text-emerald-400 font-semibold">Concluído ✅</span>.</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-white" data-i18n="nav_checklist">Checklist de Fases</h2>
+            <p class="text-xs sm:text-sm text-slate-400" data-i18n="checklist_sub">Quando uma fase atingir 100%, ela recebe o selo <span class="text-emerald-400 font-semibold">Concluído ✅</span>.</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="expandAllPhases(true)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition">Expandir</button>
-            <button onclick="expandAllPhases(false)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition">Recolher</button>
+            <button onclick="expandAllPhases(true)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition" data-i18n="expand">Expandir</button>
+            <button onclick="expandAllPhases(false)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition" data-i18n="collapse">Recolher</button>
           </div>
         </div>
         <div id="phases-accordion-container" class="space-y-4"></div>
@@ -299,12 +303,12 @@
       <section id="tab-fundo" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white">Fundo Canadá (Reserva Financeira)</h2>
-            <p class="text-xs sm:text-sm text-slate-400">Controle exclusivo do dinheiro guardado para a imigração familiar (meta: C$ 60k–90k).</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-white" data-i18n="fund_title">Fundo Canadá (Reserva Financeira)</h2>
+            <p class="text-xs sm:text-sm text-slate-400" data-i18n="fund_sub">Controle exclusivo do dinheiro guardado para a imigração familiar (meta: C$ 60k–90k).</p>
           </div>
           <button onclick="fetchLiveCadRate(true)" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-semibold text-amber-400 transition">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span>Atualizar CAD Agora</span>
+            <span data-i18n="update_cad_btn">Atualizar CAD Agora</span>
           </button>
         </div>
 
@@ -312,13 +316,13 @@
           <div class="lg:col-span-2 glass-card rounded-2xl p-5 sm:p-6 amber-glow">
             <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
               <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Total Guardado</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400" data-i18n="total_saved">Total Guardado</span>
                 <div class="text-3xl sm:text-4xl font-extrabold text-white mt-1" id="fund-total-cad">C$ 0,00</div>
                 <p class="text-xs sm:text-sm text-slate-400 mt-1" id="fund-total-brl">≈ R$ 0,00</p>
                 <p class="text-[11px] text-emerald-400/90 mt-1" id="fund-rate-status">Carregando cotação em tempo real...</p>
               </div>
               <div class="text-left sm:text-right">
-                <span class="text-xs text-slate-400">Falta para a meta</span>
+                <span class="text-xs text-slate-400" data-i18n="remaining_goal">Falta para a meta</span>
                 <div class="text-xl sm:text-2xl font-bold text-orange-400 mt-0.5" id="fund-remaining-cad">C$ 60.000,00</div>
                 <span class="inline-block mt-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400" id="fund-percent-badge">0%</span>
               </div>
@@ -330,15 +334,15 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5 pt-4 border-t border-slate-800/80">
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Meta (C$)</label>
+                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="goal_cad_label">Meta (C$)</label>
                 <input type="number" id="fund-goal-input" step="1000" min="1000" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-amber-500" />
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">Cotação (1 CAD em BRL)</label>
+                <label class="block text-[11px] text-slate-400 mb-1" data-i18n="rate_label">Cotação (1 CAD em BRL)</label>
                 <input type="number" id="fund-rate-input" step="0.01" min="0.5" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-amber-500" />
               </div>
               <div class="col-span-2 sm:col-span-1 flex items-end">
-                <button onclick="saveFundSettings()" class="w-full py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+                <button onclick="saveFundSettings()" class="w-full py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-amber-500/20 hover:text-amber-400 border border-slate-700 text-xs font-semibold text-slate-200 transition" data-i18n="update_goal_btn">
                   Atualizar Meta
                 </button>
               </div>
@@ -347,20 +351,20 @@
 
           <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
             <div>
-              <h3 class="text-sm font-bold text-white mb-2">Metas Sugeridas (PDF)</h3>
-              <p class="text-xs text-slate-400 mb-4">Custo de vida estimado para família em Alberta: C$ 8k–10k/mês.</p>
+              <h3 class="text-sm font-bold text-white mb-2" data-i18n="suggested_goals">Metas Sugeridas (PDF)</h3>
+              <p class="text-xs text-slate-400 mb-4" data-i18n="suggested_goals_sub">Custo de vida estimado para família em Alberta: C$ 8k–10k/mês.</p>
               <div class="space-y-2.5">
                 <button onclick="setFundGoalPreset(60000)" class="w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/40 transition text-left">
                   <div>
                     <div class="text-sm font-bold text-white">C$ 60.000</div>
-                    <div class="text-[11px] text-slate-400">Mínimo confortável (~6 meses)</div>
+                    <div class="text-[11px] text-slate-400" data-i18n="preset_60k">Mínimo confortável (~6 meses)</div>
                   </div>
                   <i data-lucide="chevron-right" class="w-4 h-4 text-amber-400"></i>
                 </button>
                 <button onclick="setFundGoalPreset(90000)" class="w-full flex items-center justify-between p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/40 transition text-left">
                   <div>
                     <div class="text-sm font-bold text-white">C$ 90.000</div>
-                    <div class="text-[11px] text-slate-400">Ideal seguro (~9–10 meses)</div>
+                    <div class="text-[11px] text-slate-400" data-i18n="preset_90k">Ideal seguro (~9–10 meses)</div>
                   </div>
                   <i data-lucide="chevron-right" class="w-4 h-4 text-amber-400"></i>
                 </button>
@@ -370,16 +374,16 @@
         </div>
 
         <div class="glass-card rounded-2xl p-5 sm:p-6">
-          <h3 class="text-base font-bold text-white mb-4">Registrar Aporte ou Retirada</h3>
+          <h3 class="text-base font-bold text-white mb-4" data-i18n="tx_form_title">Registrar Aporte ou Retirada</h3>
           <form onsubmit="addFundTransaction(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <select id="tx-type" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
-              <option value="deposit">➕ Depósito</option>
-              <option value="withdraw">➖ Retirada</option>
+              <option value="deposit" data-i18n="tx_deposit">➕ Depósito</option>
+              <option value="withdraw" data-i18n="tx_withdraw">➖ Retirada</option>
             </select>
-            <input type="number" id="tx-amount" step="0.01" min="0.01" required placeholder="Valor em CAD (ex: 500)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+            <input type="number" id="tx-amount" step="0.01" min="0.01" required placeholder="Valor em CAD (ex: 500)" data-i18n-placeholder="tx_amount_ph" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
             <input type="date" id="tx-date" required class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
-            <input type="text" id="tx-note" placeholder="Nota (ex: Reserva mensal)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
-            <button type="submit" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-semibold rounded-xl px-4 py-2.5 text-sm transition shadow-lg shadow-amber-500/20">
+            <input type="text" id="tx-note" placeholder="Nota (ex: Reserva mensal)" data-i18n-placeholder="tx_note_ph" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+            <button type="submit" class="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-semibold rounded-xl px-4 py-2.5 text-sm transition shadow-lg shadow-amber-500/20" data-i18n="tx_save_btn">
               Salvar Registro
             </button>
           </form>
@@ -387,7 +391,7 @@
 
         <div class="glass-card rounded-2xl p-5 sm:p-6">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-base font-bold text-white">Histórico de Movimentações</h3>
+            <h3 class="text-base font-bold text-white" data-i18n="tx_history">Histórico de Movimentações</h3>
             <span class="text-xs text-slate-400" id="tx-count">0 registros</span>
           </div>
           <div id="tx-list" class="space-y-2.5"></div>
@@ -438,8 +442,8 @@
           <i data-lucide="cloud" class="w-5 h-5"></i>
         </div>
         <div>
-          <h3 class="text-lg font-bold text-white">Sincronização &amp; Login Gmail</h3>
-          <p class="text-xs text-slate-400">Acesse no computador e no celular</p>
+          <h3 class="text-lg font-bold text-white" data-i18n="auth_modal_title">Sincronização &amp; Login Gmail</h3>
+          <p class="text-xs text-slate-400" data-i18n="auth_modal_sub">Acesse no computador e no celular</p>
         </div>
       </div>
 
@@ -459,19 +463,19 @@
             <path fill="#FBBC05" d="M5.17 14.04c-.24-.71-.38-1.47-.38-2.27s.14-1.56.38-2.27L1.4 6.57C.51 8.34 0 10.12 0 11.77s.51 3.43 1.4 5.2l3.77-2.93z"/>
             <path fill="#34A853" d="M12 23.5c3.24 0 5.95-1.07 7.94-2.91l-3.73-2.9c-1.07.72-2.44 1.15-4.21 1.15-3.22 0-5.94-2.17-6.83-5.11L1.4 16.66C3.36 20.53 7.36 23.5 12 23.5z"/>
           </svg>
-          Entrar com Google (Gmail)
+          <span data-i18n="google_signin_btn">Entrar com Google (Gmail)</span>
         </button>
 
-        <button id="btn-google-signout" onclick="handleGoogleLogout()" class="hidden w-full py-2.5 px-4 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 font-semibold text-sm transition">
+        <button id="btn-google-signout" onclick="handleGoogleLogout()" class="hidden w-full py-2.5 px-4 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 font-semibold text-sm transition" data-i18n="google_signout_btn">
           Sair da conta Google
         </button>
 
         <div class="grid grid-cols-2 gap-2 pt-2">
           <button onclick="exportData()" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition flex items-center justify-center gap-1.5">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar Backup
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> <span data-i18n="export_backup">Exportar Backup</span>
           </button>
           <label class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition flex items-center justify-center gap-1.5 cursor-pointer">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Importar Backup
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> <span data-i18n="import_backup">Importar Backup</span>
             <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
           </label>
         </div>
@@ -733,6 +737,58 @@
       { text: '"Alberta oferece oportunidades sólidas, e cada dólar guardado no Fundo Canadá é mais tranquilidade para sua família."', author: '— Rumo a 2036' }
     ];
 
+    const QUOTES_EN = [
+      { text: '"Every line of code and every lesson today is building your family\'s future in the Rocky Mountains."', author: '— Cochrane Plan' },
+      { text: '"Transitioning from teacher to software engineer is not starting from zero: you already have communication, teaching skills, and discipline."', author: '— Tech Career' },
+      { text: '"1% consistency every day for 10 years builds a profile that opens multiple doors in Canada."', author: '— Golden Rule' },
+      { text: '"A great engineer doesn\'t memorize everything; they know how to solve real problems and never stop learning."', author: '— Dev Mindset' },
+      { text: '"Alberta offers solid opportunities, and every dollar saved in the Canada Fund means more peace of mind for your family."', author: '— Road to 2036' }
+    ];
+
+    const PHASE_EN = {
+      'fase-1': { code: 'PHASE 1', title: 'Foundations', subtitle: 'Python, Data Structures, Git, SQL, Web Dev and Portfolio' },
+      'fase-2': { code: 'PHASE 2', title: 'Break into Tech', subtitle: 'First internship, freelance work, or Junior role' },
+      'fase-3': { code: 'PHASE 3', title: 'Graduation', subtitle: 'Complete Software Engineering degree & Cloud foundation' },
+      'fase-4': { code: 'PHASE 4', title: 'Career Consolidation', subtitle: 'Mid-level role, international companies and AAIP/EE' },
+      'fase-5': { code: 'PHASE 5', title: 'Immigration Prep', subtitle: 'Savings goal, IELTS/CELPIP, ECA/WES and application' },
+      'fase-6': { code: 'PHASE 6', title: 'The Move', subtitle: 'Permanent Residence, Cochrane / Alberta (optional post-arrival note: buy a home after ~2 years)' }
+    };
+
+    const TASK_EN = {
+      'f1-1': 'Complete the CS50x course.',
+      'f1-2': 'Master Python and programming logic.',
+      'f1-3': 'Study and apply Data Structures.',
+      'f1-4': 'Master Git and keep GitHub active.',
+      'f1-5': 'Learn Databases and SQL.',
+      'f1-6': 'Start hands-on studies in Web Development.',
+      'f1-7': 'Build, finish, and publish 3 to 5 practical projects on GitHub.',
+      'f1-8': 'Maintain English fluency focusing on IT technical vocabulary.',
+      'f2-1': 'Update resume and LinkedIn for Software Engineering.',
+      'f2-2': 'Land 1st freelance project, internship, or Junior role.',
+      'f2-3': 'Start accumulating proven professional experience.',
+      'f2-4': 'Complete 1 to 2 years of real IT market experience.',
+      'f3-1': 'Complete all Software Engineering courses.',
+      'f3-2': 'Obtain bachelor\'s degree diploma and academic transcript.',
+      'f3-3': 'Direct technical studies toward Cloud and Backend Architecture.',
+      'f3-4': 'Start cultural English immersion with the oldest child.',
+      'f4-1': 'Reach Mid-level Software Engineer.',
+      'f4-2': 'Transition to companies with international standards.',
+      'f4-3': 'Start actively monitoring immigration rules (AAIP/EE).',
+      'f4-4': 'Introduce English in external activities for younger children.',
+      'f4-5': 'Reach the first half of the Canada Fund goal.',
+      'f5-1': 'Increase base income (target: equivalent to C$ 130k–160k/year).',
+      'f5-2': 'Hit the total financial goal (C$ 60k–90k liquid).',
+      'f5-3': 'Take official language test (IELTS/CELPIP) with top score.',
+      'f5-4': 'Complete degree equivalency (ECA/WES).',
+      'f5-5': 'Gather and translate all family and financial documents.',
+      'f5-6': 'Submit official application for Canadian immigration.',
+      'f6-1': 'Secure international remote job or Canadian job offer.',
+      'f6-2': 'Receive approval for Permanent Residence (PR) or Visas.',
+      'f6-3': 'Rent initial home in Alberta/Cochrane (Fireside, Rivercrest, Sunset Ridge, etc.).',
+      'f6-4': 'Enroll children in public schools (Rocky View Schools).',
+      'f6-5': 'Optional post-arrival note: plan buying permanent home (~2 years after settling).'
+    };
+
     const STORAGE_KEY = 'plano_canada_cochrane_v1';
     const LANG_KEY = 'plano_canada_lang';
     let currentLang = localStorage.getItem(LANG_KEY) || 'pt';
@@ -748,40 +804,152 @@
 
     const I18N = {
       pt: {
+        app_short_title: 'Plano Canadá',
+        app_title: 'Plano Canadá 2026–2036',
+        app_subtitle: 'Carreira em Engenharia de Software &amp; Imigração Familiar (Alberta / Cochrane)',
+        main_goal: 'Meta Principal',
+        login_gmail: 'Login com Gmail',
+        account: 'Conta',
         nav_dashboard: 'Visão Geral',
         nav_checklist: 'Checklist de Fases',
         nav_fund: 'Fundo Canadá',
-        nav_languages: 'Inglês & Francês',
+        nav_languages: 'Inglês &amp; Francês',
         mob_home: 'Início',
         mob_phases: 'Fases',
         mob_fund: 'Fundo',
         mob_lang: 'Idiomas',
+        overall_badge: 'Progresso Geral do Projeto',
+        hero_title: 'Rumo a Alberta, Canadá',
+        hero_desc: 'De Professor de Inglês &amp; Estudante a Software Engineer em Cochrane.',
+        timeline_start: '2026 (28 anos) • Início',
+        timeline_end: 'Meta: 2036 (38 anos) • Residência Permanente',
+        daily_motivation: 'Motivação do Dia',
+        daily_better: '1% melhor todo dia',
+        kpi_overall_label: 'Progresso Geral',
+        kpi_overall_sub: 'Checklist 2026–2036',
+        kpi_phases_label: 'Fases Concluídas',
+        kpi_phases_sub: 'Etapas em 100%',
+        kpi_lang_label: 'Idiomas (Média)',
         phases_summary_title: 'Resumo das Fases (2026–2036)',
         phases_summary_sub: 'Clique em qualquer fase para abrir o checklist detalhado.',
         view_all: 'Ver tudo',
+        checklist_sub: 'Quando uma fase atingir 100%, ela recebe o selo <span class="text-emerald-400 font-semibold">Concluído ✅</span>.',
+        expand: 'Expandir',
+        collapse: 'Recolher',
+        fund_title: 'Fundo Canadá (Reserva Financeira)',
+        fund_sub: 'Controle exclusivo do dinheiro guardado para a imigração familiar (meta: C$ 60k–90k).',
+        update_cad_btn: 'Atualizar CAD Agora',
+        total_saved: 'Total Guardado',
+        remaining_goal: 'Falta para a meta',
+        goal_cad_label: 'Meta (C$)',
+        rate_label: 'Cotação (1 CAD em BRL)',
+        update_goal_btn: 'Atualizar Meta',
+        suggested_goals: 'Metas Sugeridas (PDF)',
+        suggested_goals_sub: 'Custo de vida estimado para família em Alberta: C$ 8k–10k/mês.',
+        preset_60k: 'Mínimo confortável (~6 meses)',
+        preset_90k: 'Ideal seguro (~9–10 meses)',
+        tx_form_title: 'Registrar Aporte ou Retirada',
+        tx_deposit: '➕ Depósito',
+        tx_withdraw: '➖ Retirada',
+        tx_amount_ph: 'Valor em CAD (ex: 500)',
+        tx_note_ph: 'Nota (ex: Reserva mensal)',
+        tx_save_btn: 'Salvar Registro',
+        tx_history: 'Histórico de Movimentações',
         lang_page_title: 'Níveis de Idioma para o Canadá',
-        lang_page_sub: 'Acompanhe sua evolução no <strong>Inglês (CLB 9+)</strong> e no <strong>Francês (NCLC 7+)</strong> para maximizar pontos no Express Entry.'
+        lang_page_sub: 'Acompanhe sua evolução no <strong>Inglês (CLB 9+)</strong> e no <strong>Francês (NCLC 7+)</strong> para maximizar pontos no Express Entry.',
+        auth_modal_title: 'Sincronização &amp; Login Gmail',
+        auth_modal_sub: 'Acesse no computador e no celular',
+        google_signin_btn: 'Entrar com Google (Gmail)',
+        google_signout_btn: 'Sair da conta Google',
+        export_backup: 'Exportar Backup',
+        import_backup: 'Importar Backup'
       },
       en: {
+        app_short_title: 'Canada Plan',
+        app_title: 'Canada Plan 2026–2036',
+        app_subtitle: 'Software Engineering Career &amp; Family Immigration (Alberta / Cochrane)',
+        main_goal: 'Main Goal',
+        login_gmail: 'Sign in with Gmail',
+        account: 'Account',
         nav_dashboard: 'Overview',
         nav_checklist: 'Phase Checklist',
         nav_fund: 'Canada Fund',
-        nav_languages: 'English & French',
+        nav_languages: 'English &amp; French',
         mob_home: 'Home',
         mob_phases: 'Phases',
         mob_fund: 'Fund',
         mob_lang: 'Languages',
+        overall_badge: 'Overall Project Progress',
+        hero_title: 'Road to Alberta, Canada',
+        hero_desc: 'From English Teacher &amp; Student to Software Engineer in Cochrane.',
+        timeline_start: '2026 (Age 28) • Start',
+        timeline_end: 'Goal: 2036 (Age 38) • Permanent Residence',
+        daily_motivation: 'Daily Motivation',
+        daily_better: '1% better every day',
+        kpi_overall_label: 'Overall Progress',
+        kpi_overall_sub: 'Checklist 2026–2036',
+        kpi_phases_label: 'Completed Phases',
+        kpi_phases_sub: 'Phases at 100%',
+        kpi_lang_label: 'Languages (Avg)',
         phases_summary_title: 'Phase Summary (2026–2036)',
         phases_summary_sub: 'Click any phase to open its detailed checklist.',
         view_all: 'View all',
+        checklist_sub: 'When a phase reaches 100%, it receives the <span class="text-emerald-400 font-semibold">Completed ✅</span> badge.',
+        expand: 'Expand',
+        collapse: 'Collapse',
+        fund_title: 'Canada Fund (Financial Reserve)',
+        fund_sub: 'Dedicated tracking for family immigration savings (goal: C$ 60k–90k).',
+        update_cad_btn: 'Refresh CAD Now',
+        total_saved: 'Total Saved',
+        remaining_goal: 'Remaining to goal',
+        goal_cad_label: 'Goal (C$)',
+        rate_label: 'Rate (1 CAD in BRL)',
+        update_goal_btn: 'Update Goal',
+        suggested_goals: 'Suggested Goals (PDF)',
+        suggested_goals_sub: 'Estimated family cost of living in Alberta: C$ 8k–10k/month.',
+        preset_60k: 'Comfortable minimum (~6 months)',
+        preset_90k: 'Safe ideal (~9–10 months)',
+        tx_form_title: 'Log Deposit or Withdrawal',
+        tx_deposit: '➕ Deposit',
+        tx_withdraw: '➖ Withdrawal',
+        tx_amount_ph: 'Amount in CAD (e.g. 500)',
+        tx_note_ph: 'Note (e.g. Monthly savings)',
+        tx_save_btn: 'Save Entry',
+        tx_history: 'Transaction History',
         lang_page_title: 'Language Levels for Canada',
-        lang_page_sub: 'Track your progress in <strong>English (CLB 9+)</strong> and <strong>French (NCLC 7+)</strong> to maximize Express Entry points.'
+        lang_page_sub: 'Track your progress in <strong>English (CLB 9+)</strong> and <strong>French (NCLC 7+)</strong> to maximize Express Entry points.',
+        auth_modal_title: 'Sync &amp; Gmail Login',
+        auth_modal_sub: 'Access on desktop and mobile',
+        google_signin_btn: 'Sign in with Google (Gmail)',
+        google_signout_btn: 'Sign out of Google',
+        export_backup: 'Export Backup',
+        import_backup: 'Import Backup'
       }
     };
+
+    function getPhaseDisplay(p) {
+      if (currentLang === 'en' && PHASE_EN[p.id]) {
+        return { ...p, ...PHASE_EN[p.id] };
+      }
+      return p;
+    }
+
+    function getTaskText(t) {
+      if (currentLang === 'en' && TASK_EN[t.id]) return TASK_EN[t.id];
+      return t.text;
+    }
+
+    function renderQuote() {
+      const list = currentLang === 'en' ? QUOTES_EN : QUOTES;
+      const q = list[quoteIndex % list.length];
+      document.getElementById('quote-text').textContent = q.text;
+      document.getElementById('quote-author').textContent = q.author;
+    }
 
     function setLanguage(lang) {
       currentLang = lang;
       localStorage.setItem(LANG_KEY, lang);
+      document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
       document.getElementById('lang-btn-pt').className = lang === 'pt'
         ? 'px-2.5 py-1 rounded-lg transition bg-amber-500 text-slate-950'
         : 'px-2.5 py-1 rounded-lg transition text-slate-400 hover:text-white';
@@ -789,6 +957,7 @@
         ? 'px-2.5 py-1 rounded-lg transition bg-amber-500 text-slate-950'
         : 'px-2.5 py-1 rounded-lg transition text-slate-400 hover:text-white';
       applyTranslations();
+      renderQuote();
       renderAll();
     }
 
@@ -797,6 +966,10 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
       });
     }
 
@@ -849,8 +1022,7 @@
 
     function nextQuote() {
       quoteIndex = (quoteIndex + 1) % QUOTES.length;
-      document.getElementById('quote-text').textContent = QUOTES[quoteIndex].text;
-      document.getElementById('quote-author').textContent = QUOTES[quoteIndex].author;
+      renderQuote();
     }
 
     function getPhaseProgress(phase) {
@@ -1008,7 +1180,9 @@
       const overallPct = totalTasks ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
       document.getElementById('overall-percent').textContent = overallPct + '%';
-      document.getElementById('overall-tasks-count').textContent = `${completedTasks} de ${totalTasks} marcos concluídos`;
+      document.getElementById('overall-tasks-count').textContent = currentLang === 'en'
+        ? `${completedTasks} of ${totalTasks} milestones completed`
+        : `${completedTasks} de ${totalTasks} marcos concluídos`;
       document.getElementById('overall-progress-bar').style.width = overallPct + '%';
       document.getElementById('kpi-overall').textContent = overallPct + '%';
       document.getElementById('kpi-phases').textContent = `${completedPhases}/${state.phases.length}`;
@@ -1019,12 +1193,18 @@
       const remaining = Math.max(0, fundGoal - totalCAD);
 
       document.getElementById('kpi-fund').textContent = 'C$ ' + Math.round(totalCAD).toLocaleString('pt-BR');
-      document.getElementById('kpi-fund-goal').textContent = `Meta: C$ ${Math.round(fundGoal).toLocaleString('pt-BR')}`;
+      document.getElementById('kpi-fund-goal').textContent = currentLang === 'en'
+        ? `Goal: C$ ${Math.round(fundGoal).toLocaleString('en-US')}`
+        : `Meta: C$ ${Math.round(fundGoal).toLocaleString('pt-BR')}`;
       document.getElementById('fund-total-cad').textContent = formatCAD(totalCAD);
       document.getElementById('fund-total-brl').textContent = `≈ ${formatBRL(totalCAD * state.fund.rate)} (1 CAD = R$ ${state.fund.rate.toFixed(2)})`;
       document.getElementById('fund-rate-status').textContent = state.fund.lastRateUpdate
-        ? `Cotação ao vivo atualizada em ${state.fund.lastRateUpdate}`
-        : `Usando cotação de referência (1 CAD = R$ ${state.fund.rate.toFixed(2)})`;
+        ? (currentLang === 'en'
+            ? `Live rate updated on ${state.fund.lastRateUpdate}`
+            : `Cotação ao vivo atualizada em ${state.fund.lastRateUpdate}`)
+        : (currentLang === 'en'
+            ? `Using reference rate (1 CAD = R$ ${state.fund.rate.toFixed(2)})`
+            : `Usando cotação de referência (1 CAD = R$ ${state.fund.rate.toFixed(2)})`);
       document.getElementById('fund-remaining-cad').textContent = formatCAD(remaining);
       document.getElementById('fund-percent-badge').textContent = fundPct + '%';
       document.getElementById('fund-progress-bar').style.width = fundPct + '%';
@@ -1046,13 +1226,17 @@
 
     function renderDashboardPhases() {
       const container = document.getElementById('dashboard-phases-grid');
-      container.innerHTML = state.phases.map(p => {
-        const pct = getPhaseProgress(p), done = pct === 100;
+      container.innerHTML = state.phases.map(raw => {
+        const p = getPhaseDisplay(raw);
+        const pct = getPhaseProgress(raw), done = pct === 100;
+        const badgeText = done
+          ? (currentLang === 'en' ? 'Completed ✅' : 'Concluído ✅')
+          : (currentLang === 'en' ? 'In Focus' : 'Em Foco');
         return `
           <div onclick="switchTab('checklist')" class="p-4 rounded-xl bg-slate-900/80 border ${done ? 'border-emerald-500/40' : 'border-slate-800'} hover:border-amber-500/40 transition cursor-pointer">
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <span class="text-xs font-bold ${done ? 'text-emerald-400' : 'text-amber-400'}">${p.code} • ${p.period}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${done ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">${done ? 'Concluído ✅' : 'Em Foco'}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${done ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">${badgeText}</span>
             </div>
             <h4 class="text-sm font-semibold text-white truncate">${p.title}</h4>
             <div class="flex items-center gap-2 mt-3">
@@ -1067,15 +1251,18 @@
 
     function renderPhasesAccordion() {
       const container = document.getElementById('phases-accordion-container');
-      container.innerHTML = state.phases.map(p => {
-        const pct = getPhaseProgress(p), done = pct === 100;
+      const isEn = currentLang === 'en';
+      container.innerHTML = state.phases.map(raw => {
+        const p = getPhaseDisplay(raw);
+        const pct = getPhaseProgress(raw), done = pct === 100;
+        const badgeText = done ? (isEn ? 'Completed ✅' : 'Concluído ✅') : (isEn ? 'In Focus' : 'Em Foco');
         return `
           <div class="glass-card rounded-2xl overflow-hidden border ${done ? 'border-emerald-500/35' : 'border-slate-800'}">
             <button onclick="toggleAccordion('${p.id}')" class="w-full p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-slate-800/30 transition">
               <div class="flex-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-2 mb-1">
                   <span class="text-xs font-extrabold tracking-wide ${done ? 'text-emerald-400' : 'text-amber-400'}">${p.code} (${p.period})</span>
-                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${done ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-400 border border-amber-500/25'}">${done ? 'Concluído ✅' : 'Em Foco'}</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${done ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-400 border border-amber-500/25'}">${badgeText}</span>
                 </div>
                 <h3 class="text-base sm:text-lg font-bold text-white">${p.title}</h3>
                 <p class="text-xs text-slate-400 mt-0.5">${p.subtitle}</p>
@@ -1083,7 +1270,7 @@
               <div class="flex items-center gap-3 w-full sm:w-48">
                 <div class="flex-1">
                   <div class="flex justify-between text-xs mb-1">
-                    <span class="text-slate-400">Progresso</span>
+                    <span class="text-slate-400">${isEn ? 'Progress' : 'Progresso'}</span>
                     <span class="font-bold ${done ? 'text-emerald-400' : 'text-amber-400'}">${pct}%</span>
                   </div>
                   <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
@@ -1095,21 +1282,21 @@
             </button>
             <div class="${p.open ? 'block' : 'hidden'} px-4 sm:px-5 pb-5 pt-1 border-t border-slate-800/70 space-y-3">
               <div class="space-y-2 mt-2">
-                ${p.tasks.map(t => `
+                ${raw.tasks.map(t => `
                   <div class="flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-900/70 border border-slate-800/80 hover:border-slate-700 transition group">
                     <label class="flex items-start gap-3 flex-1 cursor-pointer">
                       <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${p.id}', '${t.id}')" class="mt-0.5 w-4 h-4 rounded accent-amber-500 cursor-pointer flex-shrink-0" />
-                      <span class="text-sm ${t.done ? 'line-through text-slate-500' : 'text-slate-200'} leading-snug">${t.text}</span>
+                      <span class="text-sm ${t.done ? 'line-through text-slate-500' : 'text-slate-200'} leading-snug">${getTaskText(t)}</span>
                     </label>
-                    <button onclick="deleteTask('${p.id}', '${t.id}')" title="Remover tarefa" class="opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-red-400 transition">
+                    <button onclick="deleteTask('${p.id}', '${t.id}')" title="${isEn ? 'Remove task' : 'Remover tarefa'}" class="opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-red-400 transition">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>`).join('')}
               </div>
               <form onsubmit="addCustomTask(event, '${p.id}')" class="flex gap-2 pt-2">
-                <input id="add-task-${p.id}" type="text" placeholder="Adicionar nova tarefa nesta fase..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+                <input id="add-task-${p.id}" type="text" placeholder="${isEn ? 'Add a new task to this phase...' : 'Adicionar nova tarefa nesta fase...'}" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
                 <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-500/30 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
-                  <i data-lucide="plus" class="w-4 h-4"></i> Adicionar
+                  <i data-lucide="plus" class="w-4 h-4"></i> ${isEn ? 'Add' : 'Adicionar'}
                 </button>
               </form>
             </div>
@@ -1119,9 +1306,11 @@
 
     function renderTransactions() {
       const list = document.getElementById('tx-list');
-      document.getElementById('tx-count').textContent = `${state.fund.transactions.length} registros`;
-      if (!state.fund.transactions.length) {
-        list.innerHTML = `<div class="text-center py-8 text-xs sm:text-sm text-slate-500 border border-dashed border-slate-800 rounded-xl">Nenhum aporte registrado ainda. Comece adicionando sua primeira economia acima!</div>`;
+      const isEn = currentLang === 'en';
+      const count = state.fund.transactions.length;
+      document.getElementById('tx-count').textContent = isEn ? `${count} entries` : `${count} registros`;
+      if (!count) {
+        list.innerHTML = `<div class="text-center py-8 text-xs sm:text-sm text-slate-500 border border-dashed border-slate-800 rounded-xl">${isEn ? 'No entries recorded yet. Start by adding your first savings above!' : 'Nenhum aporte registrado ainda. Comece adicionando sua primeira economia acima!'}</div>`;
         return;
       }
       list.innerHTML = state.fund.transactions.map(tx => {
@@ -1149,19 +1338,24 @@
 
     function renderLanguages() {
       const container = document.getElementById('languages-container');
+      const isEn = currentLang === 'en';
       container.innerHTML = state.languages.map(lang => {
         const pct = Math.min(100, Math.round((lang.currentLevel / lang.targetLevel) * 100));
         const missing = Math.max(0, lang.targetLevel - lang.currentLevel);
         const done = pct >= 100;
+        const langName = isEn ? (lang.id === 'en' ? 'English' : 'French') : lang.name;
+        const missingText = missing > 0
+          ? (isEn ? `${missing} level(s) to go` : `faltam ${missing} nível(is)`)
+          : (isEn ? 'Goal reached! ✅' : 'Meta atingida! ✅');
         return `
           <div class="glass-card rounded-2xl p-5 sm:p-6 border ${done ? 'border-emerald-500/40' : 'border-slate-800'} space-y-5">
             <div class="flex items-start justify-between gap-3">
               <div>
                 <div class="flex items-center gap-2">
-                  <h3 class="text-lg font-bold text-white">${lang.name}</h3>
+                  <h3 class="text-lg font-bold text-white">${langName}</h3>
                   <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">${lang.exam}</span>
                 </div>
-                <p class="text-xs text-slate-400 mt-1">Meta Canadá: <strong class="text-amber-400">${lang.scaleLabel} ${lang.targetLevel}+</strong> (${missing > 0 ? `faltam ${missing} nível(is)` : 'Meta atingida! ✅'})</p>
+                <p class="text-xs text-slate-400 mt-1">${isEn ? 'Canada Goal' : 'Meta Canadá'}: <strong class="text-amber-400">${lang.scaleLabel} ${lang.targetLevel}+</strong> (${missingText})</p>
               </div>
               <div class="text-right">
                 <span class="text-2xl font-extrabold ${done ? 'text-emerald-400' : 'text-amber-400'}">${pct}%</span>
@@ -1173,13 +1367,13 @@
             </div>
             <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
               <div class="flex items-center justify-between text-xs mb-2">
-                <span class="text-slate-300 font-medium">Atualizar Nível Atual (${lang.scaleLabel})</span>
+                <span class="text-slate-300 font-medium">${isEn ? 'Update Current Level' : 'Atualizar Nível Atual'} (${lang.scaleLabel})</span>
                 <span class="text-amber-400 font-bold">${lang.scaleLabel} ${lang.currentLevel}</span>
               </div>
               <input type="range" min="1" max="${lang.maxLevel}" value="${lang.currentLevel}" oninput="updateLangLevel('${lang.id}', this.value)" class="w-full accent-amber-500 cursor-pointer" />
             </div>
             <div class="space-y-3">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Habilidades (0% a 100%)</h4>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">${isEn ? 'Skills (0% to 100%)' : 'Habilidades (0% a 100%)'}</h4>
               ${lang.skills.map((skill, idx) => `
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between text-xs">
