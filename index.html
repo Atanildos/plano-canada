@@ -122,11 +122,11 @@
       </div>
 
       <button onclick="openAuthModal()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 transition text-xs font-medium text-slate-200">
-        <span class="flex items-center gap-2">
-          <i data-lucide="user-circle" class="w-4 h-4 text-amber-400"></i>
-          <span id="sidebar-auth-text">Login com Gmail</span>
+        <span class="flex items-center gap-2 truncate">
+          <i data-lucide="user-circle" class="w-4 h-4 text-amber-400 flex-shrink-0"></i>
+          <span id="sidebar-auth-text" class="truncate">Login com Gmail</span>
         </span>
-        <span id="sidebar-auth-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="sidebar-auth-dot" class="w-2 h-2 rounded-full bg-slate-500 flex-shrink-0"></span>
       </button>
     </div>
   </aside>
@@ -438,16 +438,16 @@
         </div>
       </div>
 
-      <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 mb-4 text-xs text-slate-300 leading-relaxed">
-        <div class="flex items-center gap-2 font-semibold text-emerald-400 mb-1">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          Modo Offline / Local Ativo
+      <div id="auth-status-box" class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 mb-4 text-xs text-slate-300 leading-relaxed">
+        <div class="flex items-center gap-2 font-semibold text-amber-400 mb-1">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          Conectado ao Firebase (Aguardando Login)
         </div>
-        Seus dados já estão sendo salvos automaticamente neste dispositivo. Para sincronizar em tempo real entre celular e PC com sua conta Google (Gmail), cole suas credenciais do Firebase após publicar no GitHub.
+        Entre com seu Gmail para sincronizar seu checklist, Fundo Canadá e idiomas em tempo real entre celular e computador.
       </div>
 
       <div class="space-y-3">
-        <button onclick="handleGoogleLogin()" class="w-full flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm transition shadow">
+        <button id="btn-google-signin" onclick="handleGoogleLogin()" class="w-full flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm transition shadow">
           <svg class="w-4 h-4" viewBox="0 0 24 24">
             <path fill="#EA4335" d="M12 5.04c1.66 0 3.15.57 4.32 1.69l3.24-3.24C17.6 1.65 15.05.5 12 .5 7.36.5 3.36 3.16 1.4 7.03l3.77 2.93C6.06 7.21 8.78 5.04 12 5.04z"/>
             <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.73 2.9c2.18-2.01 3.69-4.97 3.69-8.72z"/>
@@ -455,6 +455,10 @@
             <path fill="#34A853" d="M12 23.5c3.24 0 5.95-1.07 7.94-2.91l-3.73-2.9c-1.07.72-2.44 1.15-4.21 1.15-3.22 0-5.94-2.17-6.83-5.11L1.4 16.66C3.36 20.53 7.36 23.5 12 23.5z"/>
           </svg>
           Entrar com Google (Gmail)
+        </button>
+
+        <button id="btn-google-signout" onclick="handleGoogleLogout()" class="hidden w-full py-2.5 px-4 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 font-semibold text-sm transition">
+          Sair da conta Google
         </button>
 
         <div class="grid grid-cols-2 gap-2 pt-2">
@@ -475,6 +479,110 @@
     <i data-lucide="info" class="w-4 h-4 text-amber-400"></i>
     <span id="toast-msg">Salvo com sucesso!</span>
   </div>
+
+  <!-- FIREBASE SDK (Compat CDN para funcionar direto no GitHub Pages) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDwerGfkb4gst0ip4nUWKpDPfHdM-zAl0E",
+      authDomain: "plano-canada.firebaseapp.com",
+      projectId: "plano-canada",
+      storageBucket: "plano-canada.firebasestorage.app",
+      messagingSenderId: "69002326494",
+      appId: "1:69002326494:web:23b05291744c92f7e5ad4f"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    window._firebaseUser = null;
+
+    window.saveToCloud = async (data) => {
+      if (!window._firebaseUser) return;
+      try {
+        await setDoc(doc(db, "users", window._firebaseUser.uid), {
+          state: JSON.stringify(data),
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (e) {
+        console.warn("Erro ao sincronizar com o Firestore:", e);
+      }
+    };
+
+    window.handleGoogleLogin = async () => {
+      try {
+        const result = await signInWithPopup(auth, provider);
+        window.showToast(`Bem-vindo, ${result.user.displayName || result.user.email}! ☁️`);
+        window.closeAuthModal();
+      } catch (error) {
+        console.error(error);
+        window.showToast("Erro no login Google. Verifique se o domínio está autorizado no Firebase.");
+      }
+    };
+
+    window.handleGoogleLogout = async () => {
+      try {
+        await signOut(auth);
+        window.showToast("Você saiu da sua conta Google.");
+        window.closeAuthModal();
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      window._firebaseUser = user;
+      const sidebarText = document.getElementById("sidebar-auth-text");
+      const sidebarDot = document.getElementById("sidebar-auth-dot");
+      const headerLabel = document.getElementById("header-auth-label");
+      const headerLabelSm = document.getElementById("header-auth-label-sm");
+      const statusBox = document.getElementById("auth-status-box");
+      const btnSignIn = document.getElementById("btn-google-signin");
+      const btnSignOut = document.getElementById("btn-google-signout");
+
+      if (user) {
+        const shortName = user.displayName ? user.displayName.split(" ")[0] : user.email;
+        if (sidebarText) sidebarText.textContent = user.email;
+        if (sidebarDot) sidebarDot.className = "w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0";
+        if (headerLabel) headerLabel.textContent = shortName;
+        if (headerLabelSm) headerLabelSm.textContent = shortName;
+        if (btnSignIn) btnSignIn.classList.add("hidden");
+        if (btnSignOut) btnSignOut.classList.remove("hidden");
+        if (statusBox) {
+          statusBox.innerHTML = `<div class="flex items-center gap-2 font-semibold text-emerald-400 mb-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Sincronizado na Nuvem (${user.email})</div>Seus dados são salvos automaticamente no Firebase.`;
+        }
+
+        // Carrega os dados da nuvem
+        try {
+          const snap = await getDoc(doc(db, "users", user.uid));
+          if (snap.exists() && snap.data().state) {
+            window.applyCloudState(JSON.parse(snap.data().state));
+            window.showToast("Dados sincronizados da nuvem! ☁️");
+          } else {
+            // Primeira vez: sobe o estado local para a nuvem
+            window.saveToCloud(window.getAppState());
+          }
+        } catch (e) {
+          console.warn("Erro ao carregar Firestore:", e);
+        }
+      } else {
+        if (sidebarText) sidebarText.textContent = "Login com Gmail";
+        if (sidebarDot) sidebarDot.className = "w-2 h-2 rounded-full bg-slate-500 flex-shrink-0";
+        if (headerLabel) headerLabel.textContent = "Login com Gmail";
+        if (headerLabelSm) headerLabelSm.textContent = "Conta";
+        if (btnSignIn) btnSignIn.classList.remove("hidden");
+        if (btnSignOut) btnSignOut.classList.add("hidden");
+        if (statusBox) {
+          statusBox.innerHTML = `<div class="flex items-center gap-2 font-semibold text-amber-400 mb-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Modo Offline / Local</div>Entre com seu Gmail para sincronizar seu checklist, Fundo Canadá e idiomas em tempo real entre celular e computador.`;
+        }
+      }
+    });
+  </script>
 
   <script>
     const DEFAULT_STATE = {
@@ -626,6 +734,13 @@
     let state = loadState();
     let quoteIndex = 0;
 
+    window.getAppState = () => state;
+    window.applyCloudState = (cloudState) => {
+      state = cloudState;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    };
+
     const I18N = {
       pt: {
         nav_dashboard: 'Visão Geral',
@@ -696,16 +811,17 @@
       } catch (e) {
         console.warn('Erro ao salvar dados locais:', e);
       }
+      if (window.saveToCloud) window.saveToCloud(state);
       renderAll();
     }
 
-    function showToast(msg) {
+    window.showToast = function(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
-    }
+    };
 
     function switchTab(tabId) {
       ['dashboard', 'checklist', 'fundo', 'idiomas'].forEach(id => {
@@ -789,7 +905,6 @@
       return 'R$ ' + Number(val).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    // LIVE CAD -> BRL EXCHANGE RATE (AwesomeAPI with Frankfurter fallback)
     async function fetchLiveCadRate(manual = false) {
       const statusEl = document.getElementById('fund-rate-status');
       if (statusEl) statusEl.textContent = 'Atualizando cotação CAD/BRL...';
@@ -1077,8 +1192,7 @@
     }
 
     function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); }
-    function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
-    function handleGoogleLogin() { showToast('Configure as chaves do Firebase no código após subir para o GitHub!'); }
+    window.closeAuthModal = function() { document.getElementById('auth-modal').classList.add('hidden'); };
 
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
