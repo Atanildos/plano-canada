@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Plano Canadá" />
   <meta name="description" content="Acompanhamento de carreira em Engenharia de Software e imigração familiar para Alberta / Cochrane, Canadá (2026–2036)." />
+  <link id="pwa-manifest" rel="manifest" />
   <title>Plano Canadá 2026–2036 | Carreira & Imigração</title>
 
   <!-- Tailwind CSS -->
@@ -1226,6 +1227,35 @@
       document.getElementById('tx-date').value = new Date().toISOString().slice(0, 10);
       setLanguage(currentLang);
       fetchLiveCadRate(false);
+
+      // Injeta Manifesto PWA dinamicamente para funcionar em arquivo único no GitHub Pages
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0d131f"/><circle cx="256" cy="256" r="150" fill="none" stroke="#f59e0b" stroke-width="28"/><polygon points="256,120 296,256 256,392 216,256" fill="#ea580c"/></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const manifest = {
+          name: 'Plano Canadá 2026–2036',
+          short_name: 'Plano Canadá',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#090d14',
+          theme_color: '#0b0f17',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
+      } catch (e) {
+        console.warn('Manifesto PWA:', e);
+      }
+
+      // Registra Service Worker leve em memória para habilitar instalação
+      if ('serviceWorker' in navigator) {
+        const swCode = `self.addEventListener('fetch', () => {});`;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
     });
   </script>
 </body>
